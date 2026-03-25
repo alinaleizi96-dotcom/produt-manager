@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>你适合做什么类型的教育产品经理？</title>
+  <style>
+    :root {
+      --bg: radial-gradient(1200px 540px at 8% -5%, #d9f8ea 0%, transparent 58%),
+            radial-gradient(900px 460px at 100% 0%, #e4fdf4 0%, transparent 50%),
+            linear-gradient(165deg, #f2fff8 0%, #ebfff6 40%, #f6fffb 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --shadow: 0 16px 44px rgba(26, 79, 56, 0.14);
+      --shadow-soft: 0 6px 22px rgba(30, 94, 69, 0.10);
+      --primary: #24a06b;
+      --primary-2: #59c58f;
+      --primary-soft: #e9f9f0;
+      --text: #171c2a;
+      --muted: #5f6880;
+      --border: rgba(36, 160, 107, 0.20);
+      --radius: 20px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      background-attachment: fixed;
+      line-height: 1.55;
+      padding: max(16px, var(--safe-top)) 14px calc(112px + var(--safe-bottom));
+    }
+    .wrap { max-width: 440px; margin: 0 auto; }
+    header {
+      position: sticky;
+      top: calc(var(--safe-top) + 6px);
+      z-index: 8;
+      margin-bottom: 14px;
+      text-align: center;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+      padding: 12px 12px 10px;
+    }
+    header h1 {
+      font-size: clamp(1.25rem, 4.5vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: #141824;
+    }
+    header p { margin-top: 6px; font-size: 0.8rem; color: #5b7b6c; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 20px 16px;
+      backdrop-filter: blur(10px);
+    }
+    #screen-intro.card { padding-bottom: 96px; }
+    #screen-quiz.card { padding-bottom: 88px; }
+    .prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .prog-track { flex: 1; height: 8px; border-radius: 999px; background: #dff2e8; overflow: hidden; }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      transition: width 0.3s ease;
+    }
+    .prog-text { font-size: 0.76rem; color: #4e7a66; white-space: nowrap; font-weight: 700; }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+    }
+    .q-text { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; line-height: 1.45; }
+    .question-shell {
+      border: 1px solid #cfeedd;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 12px;
+    }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      width: 100%;
+      text-align: left;
+      padding: 14px 14px;
+      border-radius: 16px;
+      border: 1.5px solid #d2ebde;
+      background: var(--card-solid);
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+      min-height: 54px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 2px 0 rgba(28, 83, 58, 0.04);
+    }
+    .opt:active { transform: scale(0.985); }
+    .opt:hover, .opt:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      background: #f4fff9;
+      box-shadow: 0 8px 24px rgba(51, 168, 112, 0.18);
+    }
+    .opt-key {
+      flex-shrink: 0;
+      font-weight: 800;
+      color: var(--primary);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      font-size: 0.78rem;
+      margin-top: 1px;
+    }
+    .opt-body { flex: 1; }
+    .quiz-actions {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      padding: 8px 14px calc(10px + var(--safe-bottom));
+      background: linear-gradient(180deg, rgba(242,255,248,0) 0%, rgba(242,255,248,0.92) 36%, rgba(242,255,248,1) 100%);
+    }
+    .quiz-actions-inner{
+      width: min(440px, calc(100vw - 28px));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.82);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      pointer-events: auto;
+    }
+    .quiz-tip{
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-left: auto;
+      margin-right: 6px;
+    }
+    .btn-back {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #d2ebde;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-back:disabled { opacity: 0.35; cursor: not-allowed; }
+    .intro-actions { margin-top: 20px; }
+    .intro-fixed-actions {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 16;
+      display: flex;
+      justify-content: center;
+      padding: 10px 14px calc(12px + var(--safe-bottom));
+      background: linear-gradient(180deg, rgba(242,255,248,0) 0%, rgba(242,255,248,0.92) 36%, rgba(242,255,248,1) 100%);
+    }
+    .intro-fixed-inner {
+      width: min(440px, calc(100vw - 28px));
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #24a06b, #59c58f);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(36, 160, 107, 0.35);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .result-label { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--primary); font-weight: 700; margin-bottom: 6px; }
+    .result-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+    .result-desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .score-box {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: #f3fff8;
+      border-radius: 12px;
+      padding: 12px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #d8f1e4;
+      line-height: 1.65;
+    }
+    .score-box strong { color: var(--primary); }
+    .rank-item { margin-bottom: 10px; }
+    .rank-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: #224536;
+    }
+    .rank-name { font-weight: 600; }
+    .rank-order { color: #638273; }
+    .rank-track {
+      height: 10px;
+      border-radius: 8px;
+      background: #dff2e8;
+      overflow: hidden;
+    }
+    .rank-fill {
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #56be8a, #24a06b);
+    }
+    .rank-item.top1 .rank-fill {
+      background: linear-gradient(90deg, #3caf7a, #1f8f5f);
+      box-shadow: 0 6px 16px rgba(29, 125, 84, 0.35);
+    }
+    .tie-note {
+      font-size: 0.85rem;
+      color: #355646;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--primary-soft);
+      border-radius: 12px;
+    }
+    .result-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-ghost {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1.5px solid #dce3f5;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .intro-lead { font-size: 0.94rem; font-weight: 500; margin-bottom: 6px; line-height: 1.6; color: var(--text); }
+    .intro-rules { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+    .intro-rules li { margin-left: 1.1em; margin-top: 6px; }
+    .hidden { display: none !important; }
+    footer.note { margin-top: 16px; text-align: center; font-size: 0.72rem; color: #6c8f80; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>你适合做什么类型的教育产品经理？</h1>
+      <p>共 20 题 · 每题 A～D 选一项 · 多维度综合匹配</p>
+    </header>
+
+    <section id="screen-intro" class="card">
+      <p class="intro-lead">
+        这是一套小白友好的 20 题测评。每题都没有对错，按真实偏好选择即可。系统会从性格、兴趣、经历、行为习惯、思维方式、擅长内容等维度做综合评估。
+      </p>
+      <p class="intro-rules">全程大约 2-3 分钟，建议凭第一直觉作答，结果会更接近真实状态。</p>
+      <div class="intro-fixed-actions">
+        <div class="intro-fixed-inner">
+          <button type="button" class="btn-primary" id="btn-start">开始答题</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-quiz" class="card hidden">
+      <div class="prog-row" aria-hidden="true">
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+        <span class="prog-text" id="prog-text">1 / 20</span>
+      </div>
+      <div class="question-shell">
+        <div class="q-num" id="q-label">第 1 题</div>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="quiz-actions">
+        <div class="quiz-actions-inner">
+          <button type="button" class="btn-back" id="btn-back" disabled>上一题</button>
+          <span class="quiz-tip">单选 · 选完自动下一题</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-result" class="card hidden">
+      <div class="result-label">你的匹配类型</div>
+      <h2 class="result-title" id="r-title"></h2>
+      <p class="result-desc" id="r-desc"></p>
+      <div class="tie-note hidden" id="r-note"></div>
+      <div class="score-box" id="r-scores"></div>
+      <div class="result-tags" id="r-tags"></div>
+      <button type="button" class="btn-primary" id="btn-retry">再测一次</button>
+      <button type="button" class="btn-ghost" id="btn-copy">复制结果（便于分享）</button>
+    </section>
+
+    <footer class="note">结果仅供职业方向参考，不构成招聘或培训承诺。</footer>
+  </div>
+
+  <script>
+    (function () {
+      var TOTAL = 20;
+      var LETTERS = ["A", "B", "C", "D"];
+      var DIMS = ["userEmpathy", "bizSense", "processMind", "contentDesign", "sceneOps", "dataMind", "execution"];
+
+      var CATEGORY_NAMES = {
+        c: "C端教育产品经理",
+        b: "B端教育产品经理",
+        mid: "中后台教育产品经理",
+        course: "课程产品经理",
+        study: "研学产品经理"
+      };
+
+      var CATEGORY_DESC = {
+        c: "你更像“学生和家长的代言人”，会优先关注他们用起来顺不顺、愿不愿意持续用，适合做 C 端教育产品。",
+        b: "你更像“机构问题解决者”，擅长看懂学校/机构的管理痛点，适合做 B 端教育产品。",
+        mid: "你更像“内部提效推进者”，善于把流程和协作理顺，适合做中后台教育产品。",
+        course: "你学科和教学逻辑优势明显，能做教学设计、按学生差异调整内容，也关注课程质量与政策方向，适合做课程产品经理。",
+        study: "你偏外向、爱场景、爱组织活动，喜欢户外和真实体验，能统筹路线、节奏与安全，适合做研学产品经理。"
+      };
+
+      var CATEGORY_TAGS = {
+        c: ["懂学生家长", "体验优先", "细节敏感"],
+        b: ["机构视角", "效率导向", "协作推动"],
+        mid: ["流程清晰", "稳定靠谱", "内部提效"],
+        course: ["教学设计", "逻辑扎实", "因材调整"],
+        study: ["外向组织", "户外场景", "体验与安全"]
+      };
+
+      var DIM_NAMES = {
+        userEmpathy: "共情沟通",
+        bizSense: "业务判断",
+        processMind: "流程条理",
+        contentDesign: "教学设计",
+        sceneOps: "场景组织",
+        dataMind: "分析严谨",
+        execution: "执行推进"
+      };
+
+      // 维度 -> 分类权重（五类平级，研学独立）
+      var WEIGHTS = {
+        c:       { userEmpathy: 1.35, bizSense: 0.75, processMind: 0.70, contentDesign: 0.90, sceneOps: 0.70, dataMind: 0.80, execution: 1.00 },
+        b:       { userEmpathy: 0.75, bizSense: 1.35, processMind: 1.05, contentDesign: 0.60, sceneOps: 0.85, dataMind: 1.10, execution: 1.10 },
+        mid:     { userEmpathy: 0.60, bizSense: 0.90, processMind: 1.40, contentDesign: 0.50, sceneOps: 0.65, dataMind: 1.30, execution: 1.05 },
+        course:  { userEmpathy: 0.90, bizSense: 0.55, processMind: 0.85, contentDesign: 1.45, sceneOps: 0.75, dataMind: 0.90, execution: 1.00 },
+        study:   { userEmpathy: 0.95, bizSense: 0.75, processMind: 0.85, contentDesign: 0.95, sceneOps: 1.45, dataMind: 0.65, execution: 1.20 }
+      };
+
+      // 每题选项给维度加分（不直接给岗位）
+      var QUIZ = [
+        { q: "周末更接近你的状态是？", opts: ["约朋友出门、活动满满", "刷行业资讯和案例", "在家整理计划和清单", "看课程或教学内容"], score: { A:{sceneOps:2,userEmpathy:1}, B:{bizSense:1,dataMind:1}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "你更常被朋友叫去帮什么忙？", opts: ["组织聚会、安排路线", "出主意解决现实问题", "整理流程、分工排期", "辅导学习、讲题讲思路"], score: { A:{sceneOps:2,execution:1}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "第一次去陌生地方，你会先？", opts: ["看怎么玩最有体验", "看规则和费用是否划算", "看路线和时间怎么最顺", "看是否有学习价值"], score: { A:{sceneOps:2}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:1,userEmpathy:1} } },
+        { q: "做决定时，你更相信？", opts: ["真实感受和现场反馈", "目标结果和投入产出", "流程可控和风险大小", "逻辑是否清楚、是否能学会"], score: { A:{userEmpathy:2}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "你更像哪种性格？", opts: ["外向，喜欢人多和热闹", "务实，先看价值和结果", "稳重，喜欢可预期节奏", "专注，喜欢深度思考"], score: { A:{sceneOps:2,execution:1}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "面对一个活动，你最在意？", opts: ["参与者玩得开不开心", "预算和资源是否合理", "现场秩序是否稳定", "活动后是否有学习收获"], score: { A:{sceneOps:2,userEmpathy:1}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "你擅长的表达方式更像？", opts: ["和人聊，边聊边调节气氛", "用结论和价值说服别人", "用清单和步骤讲明白", "用例子把复杂知识讲懂"], score: { A:{userEmpathy:2,execution:1}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "看到别人做得好的课程时，你会？", opts: ["先看学生真实感受", "先看机构怎么运营起来", "先拆它背后的流程", "先拆教学逻辑和结构"], score: { A:{userEmpathy:2}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "你对政策变化通常是？", opts: ["大概了解，不会深挖", "关注对行业和机构的影响", "关注执行层面怎么落地", "会研究对教学和课程的影响"], score: { A:{userEmpathy:1}, B:{bizSense:2}, C:{processMind:1,dataMind:1}, D:{contentDesign:2,dataMind:1} } },
+        { q: "如果带一个团队做事，你会先？", opts: ["把气氛和参与感带起来", "把目标和分工说清", "把流程和节奏定好", "把标准和质量要求定好"], score: { A:{sceneOps:2,execution:1}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "你更愿意花时间打磨？", opts: ["用户体验和细节感受", "业务方案和推进策略", "流程模板和协作机制", "教学设计和内容节奏"], score: { A:{userEmpathy:2}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "你最不怕哪类复杂问题？", opts: ["人多场景杂、现场变化快", "目标压力大、要结果", "环节多、协作复杂", "知识点多、层次复杂"], score: { A:{sceneOps:2,execution:1}, B:{bizSense:2,execution:1}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "你对数据的态度是？", opts: ["看趋势就够了", "看关键数字判断价值", "看口径和过程避免偏差", "看学习数据优化教学"], score: { A:{dataMind:1}, B:{dataMind:2,bizSense:1}, C:{dataMind:2,processMind:1}, D:{dataMind:1,contentDesign:1} } },
+        { q: "工作中你更常被评价为？", opts: ["会照顾人感受，沟通自然", "抓重点快，结果导向", "细致严谨，稳定靠谱", "专业扎实，讲解清楚"], score: { A:{userEmpathy:2}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "哪件事更能让你持续投入？", opts: ["做出大家喜欢用的体验", "做出有价值能落地的方案", "做出高效少出错的流程", "做出真正帮助学生的课程"], score: { A:{userEmpathy:2}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "若你曾做过老师/培训，你更像？", opts: ["更会和学生家长打成一片", "更会对接校区和运营目标", "更会管班务和流程执行", "更会做教学设计和分层调整"], score: { A:{userEmpathy:2}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "你更容易被哪类内容吸引？", opts: ["旅行、户外、自然、人文", "商业案例、管理方法", "效率工具、流程方法", "学科教法、教学研究"], score: { A:{sceneOps:2}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "有突发变化时，你通常？", opts: ["现场协调，把体验先稳住", "快速判断，优先保目标", "按预案处理，防连锁问题", "临时重构讲解，保学习效果"], score: { A:{sceneOps:2,execution:1}, B:{bizSense:2,execution:1}, C:{processMind:2}, D:{contentDesign:2,execution:1} } },
+        { q: "你和他人协作时更突出的是？", opts: ["把人组织起来，氛围好", "把方向定清楚，推进快", "把过程控住，风险低", "把标准讲清楚，质量稳"], score: { A:{sceneOps:2}, B:{execution:2,bizSense:1}, C:{processMind:2}, D:{contentDesign:2} } },
+        { q: "如果长期发展，你更想成为？", opts: ["擅长组织场景体验的人", "擅长解决机构问题的人", "擅长搭建内部体系的人", "擅长做高质量课程的人"], score: { A:{sceneOps:2,userEmpathy:1}, B:{bizSense:2}, C:{processMind:2}, D:{contentDesign:2} } }
+      ];
+
+      var intro = document.getElementById("screen-intro");
+      var quizEl = document.getElementById("screen-quiz");
+      var resultEl = document.getElementById("screen-result");
+      var qText = document.getElementById("q-text");
+      var qLabel = document.getElementById("q-label");
+      var optionsEl = document.getElementById("options");
+      var progFill = document.getElementById("prog-fill");
+      var progText = document.getElementById("prog-text");
+      var btnBack = document.getElementById("btn-back");
+
+      var index = 0;
+      var answers = [];
+      var lastShareText = "";
+
+      function showScreen(which) {
+        intro.classList.toggle("hidden", which !== "intro");
+        quizEl.classList.toggle("hidden", which !== "quiz");
+        resultEl.classList.toggle("hidden", which !== "result");
+      }
+
+      function updateProgress() {
+        var n = index + 1;
+        progText.textContent = n + " / " + TOTAL;
+        progFill.style.width = ((n - 1) / TOTAL) * 100 + "%";
+      }
+
+      function renderQuestion() {
+        var item = QUIZ[index];
+        qLabel.textContent = "第 " + (index + 1) + " 题";
+        qText.textContent = item.q;
+        updateProgress();
+        optionsEl.innerHTML = "";
+        LETTERS.forEach(function (letter, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          btn.innerHTML = '<span class="opt-key">' + letter + '.</span><span class="opt-body">' + item.opts[i] + "</span>";
+          btn.addEventListener("click", function () {
+            pick(letter);
+          });
+          optionsEl.appendChild(btn);
+        });
+        btnBack.disabled = index === 0;
+      }
+
+      function pick(letter) {
+        answers[index] = letter;
+        if (index < TOTAL - 1) {
+          index += 1;
+          renderQuestion();
+        } else {
+          progFill.style.width = "100%";
+          showResult();
+        }
+      }
+
+      function goBack() {
+        if (index === 0) return;
+        index -= 1;
+        answers.pop();
+        renderQuestion();
+      }
+
+      function sumDimScores() {
+        var dimScores = {
+          userEmpathy: 0, bizSense: 0, processMind: 0, contentDesign: 0, sceneOps: 0, dataMind: 0, execution: 0
+        };
+        answers.forEach(function (letter, i) {
+          var q = QUIZ[i];
+          var add = (q && q.score && q.score[letter]) || {};
+          Object.keys(add).forEach(function (k) {
+            dimScores[k] += add[k];
+          });
+        });
+        return dimScores;
+      }
+
+      function calcCategoryScores(dimScores) {
+        var out = { c: 0, b: 0, mid: 0, course: 0, study: 0 };
+        Object.keys(out).forEach(function (cat) {
+          var weight = WEIGHTS[cat];
+          var s = 0;
+          DIMS.forEach(function (d) {
+            s += (dimScores[d] || 0) * (weight[d] || 0);
+          });
+          out[cat] = +s.toFixed(2);
+        });
+        return out;
+      }
+
+      function topTwo(categoryScores) {
+        var arr = Object.keys(categoryScores).map(function (k) {
+          return { key: k, score: categoryScores[k] };
+        });
+        arr.sort(function (a, b) { return b.score - a.score; });
+        return arr.slice(0, 2);
+      }
+
+      function topDims(dimScores, count) {
+        return Object.keys(dimScores)
+          .map(function (k) { return { key: k, score: dimScores[k] }; })
+          .sort(function (a, b) { return b.score - a.score; })
+          .slice(0, count || 3);
+      }
+
+      function renderPriorityBars(categoryScores) {
+        var ranked = Object.keys(categoryScores)
+          .map(function (k) { return { key: k, score: categoryScores[k] }; })
+          .sort(function (a, b) { return b.score - a.score; });
+        var max = ranked[0] ? ranked[0].score : 1;
+        var html = ['匹配倾向排序（从高到低）'];
+        ranked.forEach(function (item, idx) {
+          var percent = max > 0 ? Math.max(10, (item.score / max) * 100) : 10;
+          html.push(
+            '<div class="rank-item ' + (idx === 0 ? "top1" : "") + '">' +
+              '<div class="rank-head">' +
+                '<span class="rank-name">' + CATEGORY_NAMES[item.key] + '</span>' +
+                '<span class="rank-order">Top ' + (idx + 1) + '</span>' +
+              '</div>' +
+              '<div class="rank-track"><div class="rank-fill" style="width:' + percent.toFixed(1) + '%"></div></div>' +
+            '</div>'
+          );
+        });
+        return html.join("");
+      }
+
+      function showResult() {
+        var dimScores = sumDimScores();
+        var categoryScores = calcCategoryScores(dimScores);
+        var top = topTwo(categoryScores);
+        var primary = top[0];
+        var secondary = top[1];
+        var key = primary.key;
+        var noteEl = document.getElementById("r-note");
+        var tagsEl = document.getElementById("r-tags");
+
+        document.getElementById("r-title").textContent = CATEGORY_NAMES[key];
+        document.getElementById("r-desc").textContent = CATEGORY_DESC[key];
+        document.getElementById("r-scores").innerHTML = renderPriorityBars(categoryScores);
+
+        noteEl.classList.remove("hidden");
+        noteEl.textContent = "这是一个方向探索测试，主要用于帮助你发现更可能适合的岗位倾向，不作为能力评估或职业决策的唯一依据。";
+
+        tagsEl.innerHTML = "";
+        CATEGORY_TAGS[key].forEach(function (t) {
+          var span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = t;
+          tagsEl.appendChild(span);
+        });
+
+        lastShareText =
+          "【你适合做什么类型的教育产品经理】我的主匹配是：" + CATEGORY_NAMES[key] +
+          "；次匹配：" + CATEGORY_NAMES[secondary.key] + "。优势维度：" +
+          topDims(dimScores, 3).map(function (d) { return DIM_NAMES[d.key]; }).join("、") + "。";
+        showScreen("result");
+      }
+
+      function resetAll() {
+        index = 0;
+        answers = [];
+        progFill.style.width = "0%";
+      }
+
+      document.getElementById("btn-start").addEventListener("click", function () {
+        resetAll();
+        showScreen("quiz");
+        renderQuestion();
+      });
+      document.getElementById("btn-back").addEventListener("click", goBack);
+      document.getElementById("btn-retry").addEventListener("click", function () {
+        resetAll();
+        showScreen("intro");
+      });
+      document.getElementById("btn-copy").addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastShareText).then(function () {
+            alert("已复制到剪贴板");
+          }, function () {
+            prompt("请手动复制：", lastShareText);
+          });
+        } else {
+          prompt("请手动复制：", lastShareText);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
